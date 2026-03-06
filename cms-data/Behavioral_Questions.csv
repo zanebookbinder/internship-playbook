@@ -1,0 +1,136 @@
+Name,Slug,Collection ID,Locale ID,Item ID,Archived,Draft,Created On,Updated On,Published On,STAR Format,Example Answer,Order
+Can you tell me something about you that isn’t on your resume?,can-you-tell-me-something-about-you-that-isnt-on-your-resume,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501d91f44a314fd1b801c,false,false,Mon Jul 15 2024 11:02:49 GMT+0000 (Coordinated Universal Time),Sat Jul 27 2024 16:11:26 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),false,"Examples:
+
+I lived in Spain until I was 13 and …
+
+I have 7 siblings and I’m very close with all of them…
+
+I was a nationally-ranked basketball player until I…
+
+This should be something that prompts a story that reveals something about you",18
+How do you earn the trust of a team?,how-do-you-earn-the-trust-of-a-team,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501c2a2939c533b1f4ccb,false,false,Mon Jul 15 2024 11:02:26 GMT+0000 (Coordinated Universal Time),Mon Jul 15 2024 11:02:26 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),false,"Relationships: keep things casual and friendly (disagreements shouldn’t be personal)
+
+Happens over time: I wouldn’t expect trust right away, but by showing my skills I would expect to gain that over time
+
+Listen and engage with the other perspectives in the group",26
+How do you stand out from the crowd?,how-do-you-stand-out-from-the-crowd,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501c1729ba9ef416f3b6b,false,false,Mon Jul 15 2024 11:02:25 GMT+0000 (Coordinated Universal Time),Mon Jul 15 2024 11:02:25 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),false,My combination of technical skills and communication/soft skills is unique,13
+How have you dealt with a conflict scenario?,how-have-you-dealt-with-a-conflict-scenario,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501c0f43f330938afaa5f,false,false,Mon Jul 15 2024 11:02:24 GMT+0000 (Coordinated Universal Time),Mon Jul 15 2024 11:02:24 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),true,"S+T: I worked with a procrastinating/inexperienced team for a class projects (I had to do most of the work myself, even though the project was meant for three people)
+
+A: I took charge and assigned tasks, but I didn’t feel comfortable acting as the boss. I spoke with my professor and he agreed that I should join a new team for the rest of the class.
+
+R: I made it through the project with that bad group and was able to find a more collaborative group for the future projects. I avoided submitting a terrible project and also avoided angering my teammates by telling them to work harder.",7
+How would you use technology to solve a real-world problem?,how-would-you-use-technology-to-solve-a-real-world-problem,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501c1830f10a69f3757b2,false,false,Mon Jul 15 2024 11:02:25 GMT+0000 (Coordinated Universal Time),Mon Jul 15 2024 11:02:25 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),true,"S+T: I’ve always thought that all of the food thrown out by restaurants and grocery stores is wasteful and instead could be used to help fight hunger.
+
+A: I’d suggest an app that allows restaurants and grocery stores to post when they have leftover food. Then, people in need or food banks could come pick it up.
+
+R: Hopefully this type of app would help solve two problems at once: food waste and food insecurity. Food is the only situation (I can think of, at least) where we have all of the resources necessary, they just aren’t allocated properly. So a re-allocation system like this one might be very helpful.",12
+"If you could take additional training in any job-related area, which would you choose?",if-you-could-take-additional-training-in-any-job-related-area-which-would-you-choose,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501c2c893f020b827e70d,false,false,Mon Jul 15 2024 11:02:26 GMT+0000 (Coordinated Universal Time),Mon Jul 15 2024 11:02:26 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),false,"I’ve used ChatGPT and other AI resources, but I’d like to take a course that specifically discusses how SWEs can use AI to increase productivity
+
+I think that type of course would help make me a better developer and make me much more productive
+
+I’ve found that learning from experts about how to use tools like AI is way more helpful than messing around with it on my own, and making tons of mistakes along the way",24
+What are some of your hobbies?,what-are-some-of-your-hobbies,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501c2da603aeecf5976a9,false,false,Mon Jul 15 2024 11:02:26 GMT+0000 (Coordinated Universal Time),Mon Jul 15 2024 11:02:26 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),false,"Skiing, traveling, trying new ice cream stores, volunteering at my local animal shelter",22
+What are you looking for in a job?,what-are-you-looking-for-in-a-job,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501c1c98012115d032460,false,false,Mon Jul 15 2024 11:02:25 GMT+0000 (Coordinated Universal Time),Mon Jul 15 2024 11:02:25 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),false,"Learning opportunities to help me become a better engineer
+
+Community, comfortable and caring environment",17
+What challenge does our company face and what would you do to fix it?,what-challenge-does-our-company-face-and-what-would-you-do-to-fix-it,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501c232e8656851accf64,false,false,Mon Jul 15 2024 11:02:26 GMT+0000 (Coordinated Universal Time),Mon Jul 15 2024 11:02:26 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),false,"Your company faces the challenge that people’s expectations of your products are always increasing
+
+While ideally you would keep coming up with new products and solutions for people’s problems, another way to satisfy that high demand is to improve in other areas, such as reliability and security
+
+Customers might not know that they care deeply about these areas, but by telling them what you’ve done, they will understand the impact your work is having on their lives",23
+"What community do you care about? If you had a chance to contribute, how would you do it?",what-community-do-you-care-about-if-you-had-a-chance-to-contribute-how-would-you-do-it,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501c2a0b78e01eb08b6d2,false,false,Mon Jul 15 2024 11:02:26 GMT+0000 (Coordinated Universal Time),Mon Jul 15 2024 11:02:26 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),false,"My school community: I contributed by building a website to help people find the right courses to take
+
+The Computer Science education community: I contributed by working as a Teaching Assistant and helping younger students learn to code",25
+What do you think are some of the key success indicators for someone working in the Software Engineer role?,what-do-you-think-are-some-of-the-key-success-indicators-for-someone-working-in-the-software-engineer-role,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501c2ffe7ec007a713e13,false,false,Mon Jul 15 2024 11:02:26 GMT+0000 (Coordinated Universal Time),Mon Jul 15 2024 11:02:26 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),false,"Functional, readable, well-documented code
+
+People who are known as helpful and generous with their time (someone you go to when you have a problem or question)",20
+What helpful feedback have you received and how did you use it?,what-helpful-feedback-have-you-received-and-how-did-you-use-it,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501c0b7b7313dd58e1463,false,false,Mon Jul 15 2024 11:02:24 GMT+0000 (Coordinated Universal Time),Mon Jul 15 2024 11:02:24 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),true,"S+T: My manager at a previous job said to slow down and plan out big projects before jumping into them. I have too much enthusiasm/immediate ideas and don’t plan things out well enough before starting.
+
+A: After that, I took lots of time to plan my next project, which helped a ton.
+
+R: I still made some mistakes but not as many because my plan was solid.",3
+What is a specific thing you did that positively impacted a project you worked on?,what-is-a-specific-thing-you-did-that-positively-impacted-a-project-you-worked-on,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501c1d65bcaa513cd0d39,false,false,Mon Jul 15 2024 11:02:25 GMT+0000 (Coordinated Universal Time),Mon Jul 15 2024 11:02:25 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),true,"S+T: I was working on an independent project that involved a database.
+
+A: I created a new set of SQL tables to reduce the number of calculations involved in loading the data and help decrease loading times.
+
+R: This decision made the front-end website far more usable and fast, which supported one of the project’s main goals: effortless and seamless use of the site.",11
+What is something challenging that you have worked on (technical or non technical) and what was the impact or outcome of it? What did you learn from this experience?,what-is-something-challenging-that-you-have-worked-on-technical-or-non-technical-and-what-was-the-impact-or-outcome-of-it-what-did-you-learn-from-this-experience,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501c0ea2e0e33ac841856,false,false,Mon Jul 15 2024 11:02:24 GMT+0000 (Coordinated Universal Time),Mon Jul 15 2024 11:02:24 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),true,"S+T: Building sign-in functionality for a website I built.
+
+A: I had to understand how much I didn’t know and stop coding for a while so I could understand concepts that were previously foreign to me.
+
+R: I was able to succeed only because I was so willing to learn and take my time. I learned to embrace challenging problems and stay level-headed despite frustrating roadblocks.",5
+What is your biggest accomplishment to date?,what-is-your-biggest-accomplishment-to-date,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501c2eacd16128c7a6073,false,false,Mon Jul 15 2024 11:02:26 GMT+0000 (Coordinated Universal Time),Mon Jul 15 2024 11:02:26 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),false,"I’m really proud of being the first person in my family to attend college
+
+My effort and dedication throughout high school wasn’t always easy or fun, but it paid off in the end",27
+What motivates you?,what-motivates-you,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501c18bec1f816884483b,false,false,Mon Jul 15 2024 11:02:25 GMT+0000 (Coordinated Universal Time),Mon Jul 15 2024 11:02:25 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),false,"The common good (doing work that benefits others)
+
+Passion for the work (when I’m working on important features that will be used)
+
+Seeing the product/result of my code",15
+When did you disagree with your manager?,when-did-you-disagree-with-your-manager,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501c0b0c325d2fb2a26fa,false,false,Mon Jul 15 2024 11:02:24 GMT+0000 (Coordinated Universal Time),Mon Jul 15 2024 11:02:24 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),true,"S+T: At my previous job, I disagreed with the senior developer I was working with on a system design issue. I didn’t want to confront him or disagree with him because company didn’t have a culture of transparency (was actually very much the opposite in that the CEO made every decision himself)
+
+A: I came up with a lot of evidence and reasoning for my plan, which he eventually agreed with
+
+R: We built the system in a much more failure-tolerant way, which helped uptime significantly.",2
+When did you fail and how did you learn from that?,when-did-you-fail-and-how-did-you-learn-from-that,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501c0757338eefb67d954,false,false,Mon Jul 15 2024 11:02:24 GMT+0000 (Coordinated Universal Time),Mon Jul 15 2024 11:02:24 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),true,"S+T: At my internship last summer, I pushed my code into the production pipeline during a big launch and caused a blockage
+
+A: I worked with my mentor to solve the issue after hours so that the rest of the launch-necessary changes could be made
+
+R: This helped me understood more about managing competing priorities, given that my code was less critical",1
+When did you give someone feedback?,when-did-you-give-someone-feedback,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501c05ce3e222e32066a2,false,false,Mon Jul 15 2024 11:02:24 GMT+0000 (Coordinated Universal Time),Mon Jul 15 2024 11:02:24 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),true,"S+T: I worked as a Teaching Assistant, which involved helping students correct their mistakes on projects or think about tough problems.
+
+A: I balanced helping them succeed with ensuring that they learned (I couldn’t just give the answer).
+
+R: The students became more capable throughout the course of the semester and some even became independent enough that they didn’t need to come to TA hours anymore!",4
+When have you had multiple competing priorities and how did you handle that?,when-have-you-had-multiple-competing-priorities-and-how-did-you-handle-that,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501c06e463dc0f07ccc45,false,false,Mon Jul 15 2024 11:02:24 GMT+0000 (Coordinated Universal Time),Mon Jul 15 2024 11:02:24 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),true,"S+T: As I was finishing my previous internship, I had to decide whether to continue working on my project or start the presentation/handoff work. I learned from my manager that the most important thing is the project’s impact, and adding a few more small features wouldn’t increase value very much. However, detailing what I did and how it can be used in the future has a much larger impact.
+
+A: I stopped working on my project and began contributing more value to the team by writing handoff notes and making a great presentation about my work.
+
+R: My team gave me very positive feedback and appreciated the value I contributed. My manager said he’d love to hire me back if his organization is allowed to hire more people next year.",6
+When have you had to think on your feet?,when-have-you-had-to-think-on-your-feet,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501c1beacaec0f4f81df8,false,false,Mon Jul 15 2024 11:02:25 GMT+0000 (Coordinated Universal Time),Mon Jul 15 2024 11:02:25 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),true,"S+T: An exam for one of my classes asked how I would design Twitter.
+
+A: A lot to consider, but here were some of my ideas:
+
+Map tweets to servers by hashtag or topic
+
+Homogeneous architecture to avoid a single point of failure
+
+Clients will be redirected to the server that stores a certain tweet
+
+Metadata (followers, upvotes, etc.) should be stored on a different set of homogenous servers (use hashing and geographic location to determine where a user’s info is stored)
+
+R: While I definitely didn’t answer perfectly, I was able to use concepts we had learned in the class to make educated guesses about how to design a really complicated system. I got a good grade on the exam because I had absorbed a lot during lectures, studied hard, and was able to answer even the really tough questions respectably.",10
+When have you helped mentor a new joiner?,when-have-you-helped-mentor-a-new-joiner,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501d91f44a314fd1b800b,false,false,Mon Jul 15 2024 11:02:49 GMT+0000 (Coordinated Universal Time),Mon Jul 15 2024 11:02:49 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),true,"S+T: When I began to get interested in coding, I relied on mentors to help me build skills and determine what I should spend time on.
+
+A: I developed an appreciation for mentorship and wanted to give back, so I helped less experienced programmers build their skills and understand the industry better.
+
+R: These experiences have taught me leadership skills, responsibility, and patience. They’ve also allowed me to give back to others.",8
+When have you taken ownership of something?,when-have-you-taken-ownership-of-something,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501c1926170de32fdb56b,false,false,Mon Jul 15 2024 11:02:25 GMT+0000 (Coordinated Universal Time),Mon Jul 15 2024 11:02:25 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),true,"S+T: I participated in a 24 hour Hackathon and found that my team didn’t really have an interest in putting their full effort into the project.
+
+A: I took on a leadership role and did my best to help involve everyone and utilize people’s unique skills.
+
+R: We didn’t win the Hackathon, but I’m proud of my effort and ownership during a tough situation.",9
+Who is someone you’ve worked with who had a great impact on you?,who-is-someone-youve-worked-with-who-had-a-great-impact-on-you,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501c2c7fe76d7690a1719,false,false,Mon Jul 15 2024 11:02:26 GMT+0000 (Coordinated Universal Time),Mon Jul 15 2024 11:02:26 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),false,"A SWE on my team last summer was an extremely smart engineer who everyone turned to for advice
+
+She was very good at prioritizing tasks, explaining how to solve problems, and giving advice",21
+Why are you interested in CS and Software Engineering?,why-are-you-interested-in-cs-and-software-engineering,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501c159018c7b9001b6c1,false,false,Mon Jul 15 2024 11:02:25 GMT+0000 (Coordinated Universal Time),Mon Jul 15 2024 11:02:25 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),false,"Problem solving/logic
+
+Creativity and endless possibilities
+
+Building on others’ work to create even cooler projects",16
+Why did you choose your college?,why-did-you-choose-your-college,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501c1dc00c2761ff64ba4,false,false,Mon Jul 15 2024 11:02:25 GMT+0000 (Coordinated Universal Time),Mon Jul 15 2024 11:02:25 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),false,"Small school (community, leadership, small class sizes and relationships with professors)
+
+Campus (not city → leads to better community)
+
+Academics
+
+Focus on common good
+
+Friendly campus",14
+Why would you make a good fit for this company?,why-would-you-make-a-good-fit-for-this-company,6694ffccd65bcaa513cbe092,6671929c9b13e616c79c4987,669501c106f861444dd7f599,false,false,Mon Jul 15 2024 11:02:25 GMT+0000 (Coordinated Universal Time),Mon Jul 15 2024 11:02:25 GMT+0000 (Coordinated Universal Time),Fri Aug 02 2024 22:09:17 GMT+0000 (Coordinated Universal Time),false,"(Example for Amazon)
+
+I strongly identify with Amazon’s values of leadership, personal responsibility, and dedication
+
+I have looked at Amazon’s Leadership Principles and feel that I am especially strong in Ownership and Bias for Action
+
+I think I’m a very adaptable learner, and would quickly be able to employ the LPs which I don’t have experience with yet, such as Frugality and Strive to be Earth’s Best Employer",19
