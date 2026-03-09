@@ -29,6 +29,17 @@ function writeOutput(file, content) {
     // Strip .html from internal links for clean URLs
     content = content.replace(/href="((?!https?:\/\/|\/\/)[^"]+)\.html"/g, 'href="$1"');
 
+    // For 404.html, use absolute paths so styling works regardless of what URL it's served at
+    if (file === '404.html') {
+      content = content
+        .replace(/href="css\//g, 'href="/css/')
+        .replace(/href="js\//g, 'href="/js/')
+        .replace(/href="images\//g, 'href="/images/')
+        .replace(/src="js\//g, 'src="/js/')
+        .replace(/src="images\//g, 'src="/images/')
+        .replace(/href="index"/g, 'href="/"');
+    }
+
     // Inject canonical tag (no .html, index → root /)
     const canonicalPath = file.replace(/\\/g, '/').replace(/\.html$/, '').replace(/^index$/, '');
     const canonicalUrl = `https://internship-playbook.com/${canonicalPath}`;
