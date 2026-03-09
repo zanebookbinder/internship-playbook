@@ -21,7 +21,38 @@ function readTemplate(file) {
 function writeOutput(file, content) {
   const outPath = path.join(OUT, file);
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  if (file.endsWith('.html')) {
+    content = removeTopInternships(content);
+    content = removeSearchBar(content);
+    content = content.replace(/<script[^>]*finsweet[^>]*cookie-consent[^>]*><\/script>/g, '');
+    content = content.replace(/<section[^>]*class="callout-section"[^>]*>[\s\S]*?<\/section>/g, '');
+    // Strip .html from internal links for clean URLs
+    content = content.replace(/href="((?!https?:\/\/|\/\/)[^"]+)\.html"/g, 'href="$1"');
+
+    // Inject canonical tag (no .html, index → root /)
+    const canonicalPath = file.replace(/\\/g, '/').replace(/\.html$/, '').replace(/^index$/, '');
+    const canonicalUrl = `https://internship-playbook.com/${canonicalPath}`;
+    content = content.replace('</head>', `  <link rel="canonical" href="${canonicalUrl}">\n</head>`);
+  }
   fs.writeFileSync(outPath, content, 'utf8');
+}
+
+function removeTopInternships(html) {
+  // Remove nav link
+  html = html.replace(/<a[^>]+href="[^"]*top-internship-picks[^"]*"[^>]*>[^<]*<\/a>/g, '');
+  // Remove wrapping footer bullet div if it becomes empty
+  html = html.replace(/<div class="footer-text-bullet">\s*<\/div>/g, '');
+  // Remove "New Internship Postings" slider tab
+  html = html.replace(/<div class="top-internships-slide w-slide">[\s\S]*?<\/div>\s*<\/div>/g, '');
+  return html;
+}
+
+function removeSearchBar(html) {
+  // Remove navbar search form
+  html = html.replace(/<form[^>]+class="w-form"[^>]*>[\s\S]*?<\/form>/g, '');
+  // Remove standalone search section (blog post pages)
+  html = html.replace(/<section[^>]+class="sidbar-link"[^>]*>[\s\S]*?<\/section>/g, '');
+  return html;
 }
 
 function formatDate(dateStr) {
@@ -95,15 +126,26 @@ function findClosingDiv(html, openPos) {
 const chapters = readCSV('Chapters.csv').sort((a, b) => parseInt(a.Order) - parseInt(b.Order));
 const resources = readCSV('Resources.csv').sort((a, b) => parseInt(a.Order) - parseInt(b.Order));
 const blogPosts = readCSV('Blog Posts.csv').sort((a, b) => new Date(b['Published On']) - new Date(a['Published On']));
+const sections = readCSV('Sections.csv').sort((a, b) => parseInt(a.Order) - parseInt(b.Order));
+const allModules = readCSV('Modules.csv');
+
+const moduleBySlug = {};
+allModules.forEach(m => { moduleBySlug[m.Slug] = m; });
+
+// section slug → module slugs in order
+const sectionModuleSlugs = {};
+sections.forEach(s => {
+  sectionModuleSlugs[s.Slug] = (s.Modules || '').split(';').map(x => x.trim()).filter(Boolean);
+});
 
 // ── Item HTML generators ──────────────────────────────────────────────────────
 
 function chapterItem(ch, prefix = '') {
   const imgSrc = ch['Chapter Bar Background'] || '';
   const name = ch['Name'] || '';
-  const slug = ch['Slug'] || '';
+  const firstModule = ch['First Module'] || '';
   return `<div role="listitem" class="collection-item resource-item chapter-collection-item w-dyn-item w-col w-col-2">
-  <a href="${prefix}dashboard.html#${slug}" class="no-underline-link w-inline-block">
+  <a href="${prefix}modules/${firstModule}.html" class="no-underline-link w-inline-block">
     <img src="${imgSrc}" loading="lazy" alt="${escapeHtml(name)}" height="100" class="chapter-image">
     <div class="resource-title-homepage">${escapeHtml(name)}</div>
     <div class="public-resource-status"></div>
@@ -147,7 +189,7 @@ function blogCardList(post) {
   return `<div role="listitem" class="collection-item blog-page w-dyn-item">
   <img loading="lazy" src="${img}" alt="${escapeHtml(name)}" class="image-22">
   <div class="role-description blog-date">${escapeHtml(date)}</div>
-  <a href="${slug}.html" class="resource-title-old">${escapeHtml(name)}</a>
+  <a href="blog/${slug}.html" class="resource-title-old">${escapeHtml(name)}</a>
 </div>`;
 }
 
@@ -243,17 +285,24 @@ function buildBlog() {
 function buildResources() {
   let html = readTemplate('resources.html');
 
-  const categories = ['Document Templates', 'Interview Prep', 'Other Resources'];
+  const sections = [
+    { marker: 'template-resource-list', category: 'Document Templates' },
+    { marker: 'interview-prep-resource-list', category: 'Interview Prep' },
+    { marker: 'other-resource-list', category: 'Other Resources' },
+  ];
 
-  categories.forEach(cat => {
-    const catResources = resources.filter(r => r['Category'] === cat);
+  sections.forEach(({ marker, category }) => {
+    const catResources = resources.filter(r => r['Category'] === category);
     const itemsHtml = catResources.map(r => resourceCardPage(r)).join('\n');
+    const newList = `<div class="resources-list-logged-in w-dyn-list"><div role="list" class="collection-list-7-copy w-dyn-items">\n${itemsHtml}\n</div></div>`;
 
-    // Replace each resources-list-logged-in w-dyn-list (they're unique by position in the file)
-    html = html.replace(
-      /<div class="resources-list-logged-in w-dyn-list">[\s\S]*?<div class="(empty-state-2 )?w-dyn-empty">[\s\S]*?<\/div>\s*<\/div>/,
-      `<div class="resources-list-logged-in w-dyn-list"><div role="list" class="collection-list-7-copy w-dyn-items">${itemsHtml}</div></div>`
-    );
+    const containerStart = html.indexOf(marker);
+    if (containerStart === -1) return;
+
+    const listStart = html.indexOf('<div class="resources-list-logged-in w-dyn-list">', containerStart);
+    const listEnd = findClosingDiv(html, listStart);
+
+    html = html.substring(0, listStart) + newList + html.substring(listEnd + 6);
   });
 
   writeOutput('resources.html', html);
@@ -346,7 +395,7 @@ function buildResourcePages() {
 function copyStaticFiles() {
   // Copy all static HTML pages (no CMS content needed)
   const staticPages = [
-    'about-us.html', 'dashboard.html', 'career-services.html', 'contact-us.html',
+    'about-us.html', 'career-services.html', 'contact-us.html',
     'top-internship-picks.html', 'interview-crash-course.html', 'interview-crash-course-success.html',
     'access-denied.html', '404.html', '401.html', 'student-aid.html', 'search.html',
     'institutional-pricing.html', 'blog-and-resources.html', 'top-internship-picks-v1.html'
@@ -362,7 +411,7 @@ function copyStaticFiles() {
   const legalDir = path.join(WEBFLOW, 'legal');
   if (fs.existsSync(legalDir)) {
     fs.readdirSync(legalDir).forEach(f => {
-      writeOutput(path.join('legal', f), fs.readFileSync(path.join(legalDir, f)));
+      writeOutput(path.join('legal', f), fs.readFileSync(path.join(legalDir, f), 'utf8'));
     });
   }
 
@@ -383,6 +432,157 @@ function copyStaticFiles() {
   console.log('✓ Static pages and assets copied');
 }
 
+// ── Build dashboard.html (chapter overview) ───────────────────────────────────
+
+function buildDashboard() {
+  let html = readTemplate('dashboard.html');
+
+  const chapterCards = chapters.map(ch => {
+    const firstModule = ch['First Module'] || '';
+    const imgSrc = ch['Chapter Bar Background'] || '';
+    const name = ch['Name'] || '';
+    const modulesText = ch['Modules Text'] || '';
+    return `<div role="listitem" class="collection-item-6 w-dyn-item w-col w-col-4">
+  <a href="modules/${firstModule}.html" class="link-block-2 w-inline-block">
+    <div class="w-layout-blockcontainer playbook-chapter w-container">
+      <img src="${imgSrc}" loading="lazy" alt="${escapeHtml(name)}" class="chapter-icon">
+      <div class="w-layout-blockcontainer module-text-container w-container">
+        <div class="chapter-title">${escapeHtml(name)}</div>
+        <div class="chapter-description">${escapeHtml(modulesText)}</div>
+      </div>
+    </div>
+  </a>
+</div>`;
+  }).join('\n');
+
+  const listStart = html.indexOf('<div class="collection-list-wrapper-4 w-dyn-list">');
+  const listEnd = findClosingDiv(html, listStart);
+  const newList = `<div class="collection-list-wrapper-4 w-dyn-list"><div role="list" class="collection-list-5 w-dyn-items w-row">\n${chapterCards}\n</div></div>`;
+  html = html.substring(0, listStart) + newList + html.substring(listEnd + 6);
+
+  const firstModuleSlug = chapters[0]['First Module'] || 'start-here';
+  html = html.replace('href="/app/modules/start-here"', `href="modules/${firstModuleSlug}.html"`);
+
+  writeOutput('dashboard.html', html);
+  console.log('✓ dashboard.html');
+}
+
+// ── Build individual module pages ─────────────────────────────────────────────
+
+function buildModulePages() {
+  const template = readTemplate('detail_modules.html');
+
+  function chapterBarHtml(currentChapterSlug) {
+    return chapters.map(ch => {
+      const firstMod = ch['First Module'] || '';
+      const barText = (ch['Chapter Bar Text (with line breaks)'] || ch.Name || '');
+      const isCurrent = ch.Slug === currentChapterSlug;
+      const imgUrl = ch['Chapter Bar Background'] || '';
+      return `<div role="listitem" class="collection-item-2 w-dyn-item w-col w-col-2">
+  <a ms-code-current-chapter="${isCurrent ? '' : escapeHtml(ch.Name)}" href="${firstMod}.html" class="chapter-bar-button w-inline-block${isCurrent ? ' current-chapter' : ''}"><img src="${imgUrl}" loading="lazy" alt="${escapeHtml(ch.Name)}" class="chapter-img">
+    <div class="menu_link-text chapter-title">${escapeHtml(barText)}</div>
+  </a>
+</div>`;
+    }).join('\n');
+  }
+
+  function sidebarHtml(currentChapterSlug, currentModuleSlug) {
+    const chapterSections = sections.filter(s => s.Chapter === currentChapterSlug);
+    return chapterSections.map(sec => {
+      const secModuleSlugs = sectionModuleSlugs[sec.Slug] || [];
+      const modulesHtml = secModuleSlugs.map(modSlug => {
+        const mod = moduleBySlug[modSlug];
+        if (!mod) return '';
+        const isCurrent = modSlug === currentModuleSlug;
+        return `<div role="listitem" class="collection-item-3 w-dyn-item">
+  <a href="${modSlug}.html" class="module-link${isCurrent ? ' w--current' : ''}">${escapeHtml(mod.Name)}</a>
+</div>`;
+      }).join('\n');
+      return `<div role="listitem" class="w-dyn-item">
+  <h5 class="section-title-text">${escapeHtml(sec.Name)}</h5>
+  <div class="w-dyn-list"><div role="list" class="collection-list-4 w-dyn-items">
+${modulesHtml}
+  </div></div>
+</div>`;
+    }).join('\n');
+  }
+
+  allModules.forEach(mod => {
+    let html = template;
+    const slug = mod.Slug;
+    const chapterSlug = mod.Chapter;
+    const name = mod.Name || '';
+    const lesson = mod.Lesson || '';
+    const nextSlug = mod['Next Module'];
+    const hasNext = nextSlug && nextSlug !== 'false' && nextSlug !== '';
+
+    html = html.replace('<title></title>', `<title>${escapeHtml(name)} | Internship Playbook</title>`);
+
+    // Apply path fixes BEFORE injecting module-specific links so module
+    // relative links (same modules/ dir) are not incorrectly prefixed with ../
+    html = fixSubdirPaths(html);
+
+    // Replace chapter bar <main>
+    html = html.replace(
+      /<main class="collection-list-wrapper w-dyn-list">[\s\S]*?<\/main>/,
+      `<main class="collection-list-wrapper w-dyn-list"><div role="list" class="collection-list-2 chapter-bar-scroll w-dyn-items w-row">\n${chapterBarHtml(chapterSlug)}\n</div></main>`
+    );
+
+    // Fill chapter icon + title in sidebar (src is ../images/2.png after fixSubdirPaths)
+    const currentChapter = chapters.find(ch => ch.Slug === chapterSlug);
+    const chapterName = currentChapter ? currentChapter.Name : '';
+    const chapterImg = currentChapter ? (currentChapter['Chapter Bar Background'] || '') : '';
+
+    html = html.replace(
+      '<img src="../images/2.png" loading="lazy" alt="" class="image-15 w-dyn-bind-empty">',
+      `<img src="${chapterImg}" loading="lazy" alt="${escapeHtml(chapterName)}" class="image-15">`
+    );
+    html = html.replace(
+      '<h3 class="chapter-contents-title w-dyn-bind-empty"></h3>',
+      `<h3 class="chapter-contents-title">${escapeHtml(chapterName)}</h3>`
+    );
+
+    // Replace sidebar sections list
+    const navListStart = html.indexOf('<div class="collection-list-wrapper-2 w-dyn-list">');
+    const navListEnd = findClosingDiv(html, navListStart);
+    const newNavbar = `<div class="collection-list-wrapper-2 w-dyn-list"><div role="list" class="collection-list-3 w-dyn-items">\n${sidebarHtml(chapterSlug, slug)}\n</div></div>`;
+    html = html.substring(0, navListStart) + newNavbar + html.substring(navListEnd + 6);
+
+    // Fix internal links in lesson content
+    const fixedLesson = lesson
+      .replace(/href="\/app\/modules\/([^"/.]+)"/g, 'href="/modules/$1.html"')
+      .replace(/href="\/modules\/([^"/.]+)"/g, 'href="/modules/$1.html"')
+      .replace(/href="\/app\/blog\/([^"]+)"/g, 'href="/blog/$1.html"')
+      .replace(/href="\/resources\/([^"]+)"/g, 'href="/resources/$1.html"');
+
+    // Fill module title
+    html = html.replace(
+      '<h4 class="module-title w-dyn-bind-empty"></h4>',
+      `<h4 class="module-title">${escapeHtml(name)}</h4>`
+    );
+
+    // Fill module content
+    html = html.replace(
+      '<article class="module-text w-dyn-bind-empty w-richtext"></article>',
+      `<article class="module-text w-richtext">${fixedLesson}</article>`
+    );
+
+    // Fill next module buttons (top and bottom)
+    const nextHref = hasNext ? `${nextSlug}.html` : '#';
+    html = html.replace(
+      '<a href="#" class="gradient-button next-module-button next-module-top-button w-button">Next Module</a>',
+      hasNext ? `<a href="${nextHref}" class="gradient-button next-module-button next-module-top-button w-button">Next Module</a>` : ''
+    );
+    html = html.replace(
+      '<a href="#" class="gradient-button next-module-button w-button">Next Module</a>',
+      hasNext ? `<a href="${nextHref}" class="gradient-button next-module-button w-button">Next Module</a>` : ''
+    );
+
+    writeOutput(path.join('modules', `${slug}.html`), html);
+  });
+  console.log(`✓ ${allModules.length} module pages`);
+}
+
 // ── Run ───────────────────────────────────────────────────────────────────────
 
 console.log('Building site...\n');
@@ -394,5 +594,7 @@ buildBlog();
 buildResources();
 buildBlogPosts();
 buildResourcePages();
+buildDashboard();
+buildModulePages();
 
 console.log(`\n✅ Done! Output in: dist/`);
