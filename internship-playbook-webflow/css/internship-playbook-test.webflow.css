@@ -9068,6 +9068,11 @@ figcaption {
   margin-right: 2rem;
   display: flex;
   overflow: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.collection-list-9::-webkit-scrollbar {
+  display: none;
 }
 
 .collection-list-wrapper-9.background-color-fixed {
@@ -9113,7 +9118,7 @@ figcaption {
 .resource-title-homepage {
   color: var(--brand2);
   padding-top: 7px;
-  padding-left: 10px;
+  padding-left: 0;
   font-size: 20px;
   font-weight: 700;
   line-height: 24px;
@@ -9684,7 +9689,12 @@ figcaption {
 
   .collection-list-wrapper {
     width: 100%;
-    overflow: scroll;
+    overflow-x: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .collection-list-wrapper::-webkit-scrollbar {
+    display: none;
   }
 
   .module-link {
@@ -10352,8 +10362,8 @@ figcaption {
   }
 
   .chapter-icon {
-    width: 35px;
-    height: 35px;
+    width: 50px;
+    height: auto;
     margin-bottom: 8px;
   }
 
@@ -10447,7 +10457,10 @@ figcaption {
   }
 
   .chapter-image {
-    max-width: 50%;
+    width: auto;
+    height: 80px;
+    max-width: 100%;
+    object-fit: contain;
   }
 
   .collection-list-7-copy {
